@@ -1,0 +1,6 @@
+[submodule "external/upstream-anthropic-vp-vnp"]
+	path = external/upstream-anthropic-vp-vnp
+	url = https://github.com/ybzhang-nxu/formal-math.git
+[submodule "external/upstream-openai-permanent"]
+	path = external/upstream-openai-permanent
+	url = https://github.com/ybzhang-nxu/math.git
