@@ -1,0 +1,26 @@
+name: Exact numerical checks
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Run the four checks from Sec. S6
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 run_all.py | tee "$RUNNER_TEMP/numerical-checks.txt"
+          cmp results/numerical-checks.txt "$RUNNER_TEMP/numerical-checks.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: numerical-checks
+          path: ${{ runner.temp }}/numerical-checks.txt
+          if-no-files-found: error

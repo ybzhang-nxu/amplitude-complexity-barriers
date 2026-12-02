@@ -1,0 +1,25 @@
+# The repository root doubles as the authors' working directory. Publish only
+# the S6 artifact here. Manuscript drafts and companion studies stay local.
+/*
+!/.gitignore
+!/.gitmodules
+!/.github/
+!/external/
+!/lean/
+!/results/
+!/verification/
+!/CITATION.cff
+!/LICENSE
+!/README.md
+!/UPSTREAM_BOUNDS.md
+!/run_all.py
+
+.lake/
+__pycache__/
+*.py[cod]
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz

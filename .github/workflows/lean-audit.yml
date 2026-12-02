@@ -1,0 +1,40 @@
+name: Lean proof audit
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the pinned Lean dependency
+        run: git submodule update --init --depth 1 external/upstream-anthropic-vp-vnp
+      - name: Install Elan
+        run: |
+          curl -fsSL https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch mathlib objects for the locked toolchain
+        working-directory: lean
+        run: |
+          cmp lean-toolchain ../external/upstream-anthropic-vp-vnp/vp-vnp/lean-toolchain
+          lake exe cache get
+          # The upstream proof build needs the space used by the downloaded archives.
+          lake exe cache clean!
+      - name: Build and run the Sec. S6 audit
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake build
+          lake env lean Audit.lean | tee "$RUNNER_TEMP/lean-axioms.txt"
+      - name: Check local proofs and every printed axiom list
+        run: python3 .github/check_lean_audit.py "$RUNNER_TEMP/lean-axioms.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-axioms
+          path: ${{ runner.temp }}/lean-axioms.txt
+          if-no-files-found: error

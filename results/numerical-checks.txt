@@ -1,0 +1,18 @@
+
+check_cut_isolation.py
+n=6: cuts=25, pure weighted zeros=1, matching cuts=1, min nonzero |s_I|=8191/57344
+n=7: cuts=56, pure weighted zeros=4, matching cuts=2, min nonzero |s_I|=585/4096
+
+check_nine_point_residue.py
+n=9, fixed SU(2) NMHV residue modulo 1000003: 84802 (both references)
+n=9: gravitational residue modulo 1000003 = 952661 (both references)
+
+check_mhv_det_and_k4_tensor.py
+9 exact Cartan--Weyl component checks passed, including the balanced Cauchy inverses
+All four diagonal row Grams equal 160 I + 32 Swap.
+All twelve mixed row Grams vanish.
+Each of the 24 terminal squared norms equals 303172957601750472599356352/2139526661146875.
+All 552 mixed contractions vanish by the zero mixed row Grams.
+
+check_su3_fourier.py
+SU(3) adjoint DFT: 36 squared moduli 1/9, 24 of 1/6, four zero; max |U_ab| = 1/sqrt(6).

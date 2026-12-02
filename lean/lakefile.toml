@@ -1,0 +1,12 @@
+name = "amplitude"
+defaultTargets = ["Amplitude"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "vp-vnp"
+path = "../external/upstream-anthropic-vp-vnp/vp-vnp"
+
+[[lean_lib]]
+name = "Amplitude"
