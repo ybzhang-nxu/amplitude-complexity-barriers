@@ -3,6 +3,11 @@ message: "Please cite the software artifact with the Git commit or release tag u
 type: software
 title: "One Helicity Flip and the Complexity of Gluon and Graviton Tree Amplitudes — paper artifact"
 authors:
-  - name: "amplitude-complexity-barriers contributors"
+  - given-names: "Yaobo"
+    family-names: "Zhang"
+    affiliation: "School of Physics, Ningxia University, Yinchuan 750021, China"
+    email: "yaobozhang@nxu.edu.cn"
+version: "1.0.0"
+date-released: "2026-12-03"
 repository-code: "https://github.com/ybzhang-nxu/amplitude-complexity-barriers"
 license: MIT

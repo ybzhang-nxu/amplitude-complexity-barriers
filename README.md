@@ -2,7 +2,7 @@
 
 [![Python verification](https://github.com/ybzhang-nxu/amplitude-complexity-barriers/actions/workflows/python-verify.yml/badge.svg?branch=main)](https://github.com/ybzhang-nxu/amplitude-complexity-barriers/actions/workflows/python-verify.yml) [![Lean axiom audit](https://github.com/ybzhang-nxu/amplitude-complexity-barriers/actions/workflows/lean-audit.yml/badge.svg?branch=main)](https://github.com/ybzhang-nxu/amplitude-complexity-barriers/actions/workflows/lean-audit.yml)
 
-Paper artifact for the v0.7 Letter and Supplemental Material (SM). With two negative helicities (MHV), one fixed gluon color component reduces to a product and the gravity tree to a determinant. Flipping one helicity (NMHV) produces a factorization residue that encodes a general matrix permanent. The permanent can also be recovered from the full squared gluon matrix element after summing over colors and helicities.
+Version 1.0 of the paper artifact accompanies the Letter and its Supplemental Material (SM). With two negative helicities (MHV), one fixed gluon color component reduces to a product and the gravity tree to a determinant. Flipping one helicity (NMHV) produces a factorization residue that encodes a general matrix permanent. The permanent can also be recovered from the full squared gluon matrix element after summing over colors and helicities.
 
 | Four-dimensional tree observable (Table I) | MHV | NMHV or full sum |
 | --- | --- | --- |
@@ -38,4 +38,6 @@ The links below open local reproduction transcripts from the same sources. The b
 
 ## Citation and license
 
-Cite the software with its full Git commit or release tag so that readers recover the same Lean manifest and upstream pins. The original artifact code is distributed under MIT. Each submodule retains its upstream license. [Software citation](CITATION.cff) · [License](LICENSE)
+Cite Yaobo Zhang and the release tag `v1.0.0` (or the full Git commit used for verification) so that readers recover the same Lean manifest and upstream pins. The original artifact code is distributed under MIT. Each submodule retains its upstream license. [Software citation](CITATION.cff) · [License](LICENSE)
+
+This work was supported by the National Natural Science Foundation of China (Grant No. 12605132), the Ningxia Natural Science Foundation (Grant No. 2026AAC030080), and the Research Start-up Fund for Young Faculty of Ningxia University.
