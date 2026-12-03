@@ -10,6 +10,12 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Make room for the Lean build on the hosted runner
+        run: |
+          df -h --output=target,size,avail,iavail .
+          # The proof build uses none of these preinstalled SDKs on this disposable VM.
+          sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h --output=target,size,avail,iavail .
       - name: Fetch the pinned Lean dependency
         run: git submodule update --init --depth 1 external/upstream-anthropic-vp-vnp
       - name: Install Elan
@@ -24,6 +30,7 @@ jobs:
           lake exe cache get
           # The upstream proof build needs the space used by the downloaded archives.
           lake exe cache clean!
+          df -h --output=target,size,avail,iavail .
       - name: Build and run the Sec. S6 audit
         working-directory: lean
         shell: bash
